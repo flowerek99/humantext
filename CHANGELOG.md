@@ -1,8 +1,8 @@
 # Changelog
 
-## v6.0
-- Dodano lokalny silnik WebLLM z modelem Qwen2.5 3B.
-- Dodano rzeczywistą redakcję językową: gramatyka, klarowność, skracanie i ton formalny.
-- Dodano porównanie wersji, kopiowanie i eksport TXT.
-- Usunięto zależność od płatnego API.
-- Dodano sprawdzanie WebGPU i obsługę błędów ładowania modelu.
+## v7.0
+- Usunięto WebLLM i WebGPU z głównej ścieżki działania.
+- Dodano Transformers.js 3.8.1 i Qwen2.5-0.5B-Instruct przez ONNX Runtime WebAssembly.
+- Wymuszono CPU/WASM i pojedynczy wątek dla większej zgodności.
+- Przeniesiono model do dedykowanego Web Workera, aby interfejs nie blokował się podczas generowania.
+- Dodano czytelniejsze komunikaty dla błędów sieci i pamięci.

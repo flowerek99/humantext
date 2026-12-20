@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101714">
-<meta name="description" content="HumanText — lokalny redaktor tekstu. Poprawia gramatykę, klarowność i płynność bez wysyłania treści na serwer.">
+<meta name="description" content="HumanText — redaktor tekstu z lokalnym modelem AI działającym na CPU przez WebAssembly. Poprawia gramatykę, klarowność i płynność.">
 <title>HumanText — redaktor tekstu</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:dark;--bg:#0d1410;--panel:#151f19;--panel2:#1b2821;--line:#2b3b31;--text:#eff6f0;--muted:#9aaba0;--accent:#70dda8;--accent2:#baf3d2;--danger:#ff9d9d;--warn:#f2d18a;--r:18px}
+:root{color-scheme:dark;--bg:#0d1410;--panel:#151f19;--panel2:#1b2821;--line:#2b3b31;--text:#eff6f0;--muted:#9aaba0;--accent:#70dda8;--accent2:#baf3d2;--danger:#ff9d9d;--warn:#f2d18a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#234531 0,transparent 58%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 button,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 22px}
 header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
 .brand{font-size:20px;letter-spacing:-.7px;font-weight:850;display:flex;align-items:center;gap:10px}.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#a5f2c6,#42ad79);display:grid;place-items:center;color:#0b2115;font-weight:900}.brand span{color:var(--accent)}
 .nav{display:flex;gap:22px;font-size:13px;color:var(--muted)}.nav a{color:inherit;text-decoration:none}.nav a:hover{color:var(--accent)}
 .hero{text-align:center;padding:44px 0 25px}.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #70dda844;background:#70dda812;color:var(--accent2);padding:6px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}.spark{width:7px;height:7px;border-radius:50%;background:var(--accent)}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-2px;margin:17px 0 12px}.hero p{color:var(--muted);max-width:650px;margin:auto;font-size:15px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-2px;margin:17px 0 12px}.hero p{color:var(--muted);max-width:670px;margin:auto;font-size:15px}
 .card{background:linear-gradient(180deg,#17231c,#131c16);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 70px #0005;overflow:hidden}
 .modelbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line);background:#ffffff03}.model-info{min-width:0}.model-info strong{display:block;font-size:13px}.model-info small{color:var(--muted);font-size:11px}.model-actions{display:flex;align-items:center;gap:10px}
-.status{color:var(--muted);font-size:12px;min-height:18px}.progress{height:4px;background:#25342a;border-radius:9px;overflow:hidden;margin-top:8px;display:none}.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.status{color:var(--muted);font-size:12px;min-height:18px}.progress{height:5px;background:#25342a;border-radius:9px;overflow:hidden;margin-top:8px;display:none}.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
 main{padding:18px}.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.field{display:grid;gap:6px;min-width:220px}.field label{font-size:12px;color:#c5d2c9;font-weight:700}.field select{background:#0d1510;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px}
 .editor{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pane{min-width:0}.pane-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.pane-head label{font-weight:750;font-size:13px}.count{font-size:11px;color:var(--muted)}
 textarea{width:100%;min-height:310px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:#0c1410;color:var(--text);padding:15px;line-height:1.7;font-size:14px}textarea::placeholder{color:#607166}textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -37,15 +37,15 @@ textarea{width:100%;min-height:310px;resize:vertical;border:1px solid var(--line
   <nav class="nav"><a href="#editor">Redaktor</a><a href="#how">Jak działa?</a><a href="#privacy">Prywatność</a></nav>
 </header>
 <section class="hero">
-  <div class="pill"><span class="spark"></span> Lokalny model językowy</div>
-  <h1>Redaguj tekst.<br><span style="color:var(--accent)">Nie zmieniaj jego sensu.</span></h1>
-  <p>Popraw gramatykę, klarowność i płynność wypowiedzi. Model działa na Twoim urządzeniu — nie potrzebujesz klucza API ani płatnego konta AI.</p>
+  <div class="pill"><span class="spark"></span> Redaktor AI bez WebGPU</div>
+  <h1>Popraw swój tekst.<br><span style="color:var(--accent)">Bez zależności od karty graficznej.</span></h1>
+  <p>HumanText uruchamia mniejszy model językowy na procesorze przez WebAssembly. Dzięki temu nie wymaga WebGPU ani kompilowania shaderów GPU.</p>
 </section>
 <section class="card" id="editor">
   <div class="modelbar">
     <div class="model-info">
-      <strong>Silnik redakcyjny: Qwen2.5 3B · WebLLM</strong>
-      <small id="modelState">Model nie został jeszcze załadowany. Pierwsze uruchomienie pobierze pliki modelu do pamięci przeglądarki.</small>
+      <strong>Silnik: Qwen2.5 0.5B · Transformers.js · WebAssembly CPU</strong>
+      <small id="modelState">Model nie został załadowany. Pierwsze uruchomienie pobierze około 512 MB plików modelu.</small>
       <div class="progress" id="progress"><i id="progressBar"></i></div>
     </div>
     <div class="model-actions">
@@ -75,7 +75,7 @@ textarea{width:100%;min-height:310px;resize:vertical;border:1px solid var(--line
     <div class="editor">
       <div class="pane">
         <div class="pane-head"><label for="source">Tekst do redakcji</label><span class="count" id="sourceCount">0 znaków</span></div>
-        <textarea id="source" maxlength="7000" placeholder="Wklej swój tekst. Najlepiej pracować na jednym lub kilku akapitach naraz (maks. 7000 znaków)."></textarea>
+        <textarea id="source" maxlength="2500" placeholder="Wklej tekst do redakcji. Limit wersji CPU: 2500 znaków — krótsze fragmenty będą przetwarzane szybciej."></textarea>
         <div class="actions"><button class="btn ghost" id="paste">Wklej ze schowka</button><button class="btn ghost" id="clear">Wyczyść</button></div>
       </div>
       <div class="pane">
@@ -85,11 +85,11 @@ textarea{width:100%;min-height:310px;resize:vertical;border:1px solid var(--line
       </div>
     </div>
     <div class="options">
-      <strong>OCHRONA TREŚCI</strong>
+      <strong>ZASADY REDAKCJI</strong>
       <div class="checks">
-        <label class="check"><input type="checkbox" id="preserveFacts" checked disabled> Zachowaj fakty, liczby i nazwy</label>
-        <label class="check"><input type="checkbox" id="preserveMeaning" checked disabled> Zachowaj sens i stanowisko autora</label>
-        <label class="check"><input type="checkbox" id="preserveTone" checked disabled> Zachowaj ton wypowiedzi (poza trybem formalnym)</label>
+        <label class="check"><input type="checkbox" checked disabled> Zachowaj fakty, liczby i nazwy</label>
+        <label class="check"><input type="checkbox" checked disabled> Zachowaj sens i stanowisko autora</label>
+        <label class="check"><input type="checkbox" checked disabled> Nie dodawaj nowych informacji</label>
       </div>
     </div>
     <div class="actions" style="margin-top:14px">
@@ -101,152 +101,162 @@ textarea{width:100%;min-height:310px;resize:vertical;border:1px solid var(--line
       <div><b>ORYGINAŁ</b><p id="beforeText"></p></div>
       <div><b>PO REDAKCJI</b><p id="afterText"></p></div>
     </div>
-    <div class="notice">To redaktor językowy, nie detektor autorstwa. Nie oblicza „procentu AI” ani nie gwarantuje wyniku w ZeroGPT lub podobnych usługach. Zawsze sprawdź, czy sugestie modelu zachowały Twoje znaczenie i fakty.</div>
+    <div class="notice">Wersja CPU jest bardziej zgodna z przeglądarkami, ale działa wolniej niż GPU. Nie każdy bardzo stary telefon lub komputer ma wystarczającą ilość pamięci. Model może popełnić błędy — zawsze sprawdź wynik. HumanText nie ocenia autorstwa tekstu ani nie próbuje obchodzić detektorów AI.</div>
   </main>
 </section>
 <section class="faq" id="how">
   <h2>Jak to działa?</h2>
-  <div class="faq-item"><b>1. Załaduj model</b><p>Przy pierwszym uruchomieniu przeglądarka pobierze model Qwen2.5 3B. Może to chwilę potrwać i wymagać kilku gigabajtów wolnej pamięci GPU. Kolejne uruchomienia mogą korzystać z pamięci podręcznej.</p></div>
-  <div class="faq-item"><b>2. Wklej tekst i wybierz korektę</b><p>Możesz poprawić błędy, uporządkować tok wypowiedzi, skrócić tekst lub zmienić jego formalność.</p></div>
-  <div class="faq-item"><b>3. Przejrzyj rezultat</b><p>Wynik pojawi się obok oryginału. Model może się pomylić, dlatego warto sprawdzić liczby, nazwy własne i sens wypowiedzi.</p></div>
+  <div class="faq-item"><b>1. Załaduj model</b><p>Przy pierwszym uruchomieniu przeglądarka pobierze pliki modelu o łącznym rozmiarze około 512 MB. Kolejne uruchomienia korzystają z pamięci podręcznej przeglądarki.</p></div>
+  <div class="faq-item"><b>2. Wklej tekst i wybierz korektę</b><p>Model działa na CPU przez WebAssembly. Nie używa WebGPU, karty graficznej, klucza API ani płatnego endpointu.</p></div>
+  <div class="faq-item"><b>3. Przejrzyj rezultat</b><p>Wynik pojawi się obok oryginału. Model 0.5B jest mniejszy niż poprzedni model 3B, dlatego może potrzebować więcej czasu i nie zawsze wykona złożoną redakcję idealnie.</p></div>
 </section>
 <section class="faq" id="privacy">
   <h2>Prywatność i wymagania</h2>
-  <p>Redagowany tekst jest przekazywany do modelu działającego lokalnie w przeglądarce. Nie jest wysyłany do OpenAI API ani na serwer HumanText. Przeglądarka pobiera jednak kod biblioteki i pliki modelu z zewnętrznych serwerów.</p>
-  <p>Wymagany jest aktualny browser z obsługą WebGPU oraz zgodny układ graficzny. Jeśli WebGPU nie jest dostępne, przycisk ładowania pokaże odpowiedni komunikat.</p>
+  <p>Treść redagowanego tekstu jest przekazywana do modelu działającego na urządzeniu użytkownika — nie do płatnego API. Pliki biblioteki i modelu są pobierane z CDN i Hugging Face. Przetwarzanie lokalne oznacza, że tekst nie jest wysyłany do usługi generowania odpowiedzi.</p>
+  <p>Wymagany jest aktualny browser obsługujący WebAssembly, JavaScript Modules i Web Workers oraz odpowiednia ilość wolnej pamięci RAM. Nie można zagwarantować działania na każdej, także przestarzałej przeglądarce lub urządzeniu.</p>
 </section>
-<footer class="footer"><div>© 2026 HumanText · Lokalny redaktor tekstu</div><div>Wersja 6.0 · Bez płatnego API</div></footer>
+<footer class="footer"><div>© 2026 HumanText · Lokalny redaktor tekstu</div><div>Wersja 7.0 · WebAssembly CPU · Bez płatnego API</div></footer>
 </div>
 <script type="module">
-const MODEL_ID = "Qwen2.5-3B-Instruct-q4f16_1-MLC";
-const $ = (id) => document.getElementById(id);
-let engine = null;
+const $ = id => document.getElementById(id);
+let worker = null;
+let modelLoaded = false;
+let currentJob = null;
 let originalText = "";
+let nextId = 1;
 
-function setFeedback(message, isError=false) {
+function setFeedback(message, error=false) {
   $("feedback").textContent = message;
-  $("feedback").classList.toggle("error", isError);
+  $("feedback").classList.toggle("error", error);
 }
-function setModelStatus(message) { $("modelStatus").textContent = message; }
-function updateCounts() {
-  $("sourceCount").textContent = `${$("source").value.length} znaków`;
-  $("outputCount").textContent = `${$("output").value.length} znaków`;
+function setStatus(message) { $("modelStatus").textContent = message; }
+
+function getWorker() {
+  if (worker) return worker;
+  if (!("Worker" in window)) {
+    throw new Error("Ta przeglądarka nie obsługuje Web Workers. Zaktualizuj przeglądarkę.");
+  }
+  worker = new Worker("/model-worker.js", { type: "module", name: "humantext-wasm-worker" });
+  worker.addEventListener("message", handleWorkerMessage);
+  worker.addEventListener("error", event => {
+    setStatus("Błąd workera");
+    $("modelState").textContent = "Przeglądarka przerwała pracę silnika lokalnego. Odśwież stronę i spróbuj ponownie.";
+    setFeedback(event.message || "Nie udało się uruchomić workera.", true);
+    $("loadModel").disabled = false;
+    $("rewrite").disabled = !modelLoaded;
+  });
+  return worker;
 }
-function getEditingPrompt(mode, length) {
-  const modeInstructions = {
-    proofread: "Popraw wyłącznie błędy gramatyczne, fleksyjne, składniowe, ortograficzne i interpunkcyjne. Nie przerabiaj poprawnych zdań bez potrzeby.",
-    clarity: "Popraw klarowność i płynność. Uporządkuj składnię, ogranicz niejasności i niezręczne powtórzenia. Zachowaj głos autora.",
-    concise: "Skróć tekst przez usunięcie powtórzeń i zbędnych słów. Zachowaj wszystkie ważne informacje, argumenty i zastrzeżenia.",
-    formal: "Nadaj tekstowi bardziej formalny i precyzyjny ton, bez sztucznego nadęcia i bez dodawania treści."
-  };
-  const lengthInstruction = length === "shorter"
-    ? "Tekst może być nieco krótszy, ale nie usuwaj ważnych myśli."
-    : "Zachowaj zbliżoną długość tekstu.";
-  return `Wykonaj redakcję językową tekstu w języku polskim.
-${modeInstructions[mode]}
-${lengthInstruction}
 
-ZASADY BEZWZGLĘDNE:
-- Zachowaj sens, stanowisko i intencję autora.
-- Nie wymyślaj faktów, przykładów, źródeł ani cytatów.
-- Zachowaj liczby, daty, nazwy własne, terminy i cytaty.
-- Nie dodawaj wstępu, komentarza, oceny ani wyjaśnienia.
-- Zwróć wyłącznie gotowy tekst po redakcji.
-- Jeśli fragment jest niejednoznaczny, nie zgaduj — zachowaj jego pierwotny sens możliwie wiernie.
-- Nie zmieniaj tekstu w celu wpływania na wyniki detektorów autorstwa.
-
-Tekst do redakcji:
-<<<TEKST>>>
-${$("source").value.trim()}
-<<<KONIEC TEKSTU>>>`;
+function handleWorkerMessage(event) {
+  const data = event.data || {};
+  if (data.type === "progress") {
+    const info = data.info || {};
+    const progress = Number(info.progress || 0);
+    if (info.status === "progress_total") {
+      $("progress").style.display = "block";
+      $("progressBar").style.width = `${Math.max(0, Math.min(100, progress))}%`;
+      $("modelState").textContent = `Pobieranie modelu: ${Math.round(progress)}%`;
+      setStatus(`${Math.round(progress)}%`);
+    } else if (info.status === "ready") {
+      $("modelState").textContent = "Model gotowy. Działa na procesorze przez WebAssembly.";
+    } else if (info.file) {
+      $("modelState").textContent = `Ładowanie: ${info.file}`;
+    }
+    return;
+  }
+  if (data.type === "loaded") {
+    modelLoaded = true;
+    $("loadModel").disabled = true;
+    $("loadModel").textContent = "Model załadowany";
+    $("rewrite").disabled = false;
+    $("modelState").textContent = "Model Qwen2.5 0.5B gotowy. Tryb CPU/WebAssembly — bez WebGPU.";
+    setStatus("Gotowy");
+    setFeedback("Model załadowany. Możesz redagować tekst.");
+    return;
+  }
+  if (data.type === "load-error") {
+    $("loadModel").disabled = false;
+    setStatus("Błąd ładowania");
+    $("modelState").textContent = data.message || "Nie udało się pobrać modelu.";
+    setFeedback(data.message || "Nie udało się załadować modelu. Sprawdź połączenie z internetem i pamięć urządzenia.", true);
+    return;
+  }
+  if (data.type === "result") {
+    if (!currentJob || data.id !== currentJob.id) return;
+    $("output").value = data.text || "";
+    $("outputCount").textContent = `${$("output").value.length} znaków`;
+    $("copy").disabled = !$("output").value;
+    $("download").disabled = !$("output").value;
+    $("showCompare").disabled = !$("output").value;
+    $("rewrite").disabled = false;
+    setStatus("Gotowy");
+    setFeedback("Redakcja zakończona na CPU. Sprawdź, czy wszystkie fakty i niuanse znaczenia zostały zachowane.");
+    currentJob = null;
+    return;
+  }
+  if (data.type === "job-error") {
+    if (!currentJob || data.id !== currentJob.id) return;
+    $("rewrite").disabled = false;
+    setStatus("Błąd redakcji");
+    setFeedback(data.message || "Nie udało się wykonać redakcji.", true);
+    currentJob = null;
+  }
 }
 
 async function loadModel() {
-  if (engine) return;
-  if (!("gpu" in navigator)) {
-    setModelStatus("Brak WebGPU");
-    $("modelState").textContent = "Ta przeglądarka lub karta graficzna nie obsługuje WebGPU. Spróbuj aktualnego Chrome lub Edge na komputerze.";
-    setFeedback("Nie można uruchomić lokalnego modelu na tym urządzeniu.", true);
-    return;
-  }
-  $("loadModel").disabled = true;
-  $("progress").style.display = "block";
-  setModelStatus("Ładowanie…");
-  $("modelState").textContent = "Pobieranie i uruchamianie Qwen2.5 3B. Pierwsze uruchomienie wymaga pobrania plików modelu.";
-  setFeedback("Trwa przygotowanie lokalnego modelu. Nie zamykaj karty.");
   try {
-    const webllm = await import("https://esm.run/@mlc-ai/web-llm");
-    engine = await webllm.CreateMLCEngine(MODEL_ID, {
-      initProgressCallback: (report) => {
-        const text = report?.text || "Przygotowywanie modelu…";
-        const progress = Number(report?.progress || 0);
-        $("modelState").textContent = text;
-        $("progressBar").style.width = `${Math.max(0, Math.min(100, progress * 100))}%`;
-        setModelStatus(progress > 0 ? `${Math.round(progress * 100)}%` : "Ładowanie…");
-      }
-    });
-    setModelStatus("Gotowy");
-    $("modelState").textContent = "Model działa lokalnie w przeglądarce. Nie wymaga klucza API.";
-    $("loadModel").textContent = "Model załadowany";
-    $("rewrite").disabled = false;
-    setFeedback("Model gotowy. Wklej tekst i wybierz rodzaj redakcji.");
+    $("loadModel").disabled = true;
+    $("progress").style.display = "block";
+    $("progressBar").style.width = "0%";
+    setStatus("Inicjalizacja CPU/WASM");
+    $("modelState").textContent = "Uruchamianie silnika WebAssembly. Pierwsze pobranie modelu może zająć kilka minut.";
+    setFeedback("Ładowanie modelu. Nie zamykaj karty.");
+    getWorker().postMessage({ type: "load" });
   } catch (error) {
-    engine = null;
-    setModelStatus("Błąd ładowania");
-    $("modelState").textContent = `Nie udało się uruchomić modelu: ${error?.message || error}`;
     $("loadModel").disabled = false;
-    setFeedback("Ładowanie modelu nie powiodło się. Sprawdź połączenie, WebGPU i wolną pamięć GPU.", true);
+    setStatus("Błąd");
+    setFeedback(error.message, true);
   }
 }
 
-async function rewriteText() {
+function createPrompt(text) {
+  const mode = $("mode").value;
+  const length = $("length").value;
+  const modeText = {
+    proofread: "Popraw błędy gramatyczne, fleksyjne, składniowe, ortograficzne i interpunkcyjne. Zmieniaj poprawne zdania tylko wtedy, gdy jest to potrzebne.",
+    clarity: "Popraw klarowność i naturalną płynność wypowiedzi. Uporządkuj składnię, usuń niejasności i niezręczne powtórzenia.",
+    concise: "Skróć tekst przez usunięcie powtórzeń i zbędnych słów, zachowując wszystkie ważne informacje i argumenty.",
+    formal: "Nadaj tekstowi bardziej formalny, precyzyjny ton. Unikaj sztucznego nadęcia."
+  }[mode];
+  const lengthText = length === "shorter"
+    ? "Możesz nieco skrócić tekst, ale nie usuwaj ważnych myśli."
+    : "Zachowaj zbliżoną długość.";
+  return `Zredaguj poniższy tekst w języku polskim.\n${modeText}\n${lengthText}\nZachowaj sens, stanowisko autora, fakty, liczby, daty i nazwy własne. Nie dodawaj nowych informacji, przykładów ani wstępu. Nie opisuj swoich zmian. Zwróć wyłącznie gotowy tekst.\n\nTEKST:\n${text}`;
+}
+
+function rewrite() {
   const text = $("source").value.trim();
-  if (!text) { setFeedback("Najpierw wklej tekst do redakcji.", true); return; }
-  if (!engine) { setFeedback("Najpierw załaduj model.", true); return; }
-  if (text.length > 7000) { setFeedback("Tekst jest za długi. Podziel go na krótsze fragmenty.", true); return; }
-  const button = $("rewrite");
-  button.disabled = true;
+  if (!text) { setFeedback("Najpierw wklej tekst.", true); return; }
+  if (text.length > 2500) { setFeedback("Limit tej wersji CPU to 2500 znaków. Podziel tekst na krótsze fragmenty.", true); return; }
+  if (!modelLoaded) { setFeedback("Najpierw załaduj model.", true); return; }
+  $("rewrite").disabled = true;
   $("output").value = "";
-  $("copy").disabled = true;
-  $("download").disabled = true;
-  $("showCompare").disabled = true;
+  $("outputCount").textContent = "0 znaków";
+  $("copy").disabled = $("download").disabled = $("showCompare").disabled = true;
   $("compare").hidden = true;
-  setFeedback("Model redaguje tekst lokalnie…");
-  try {
-    const prompt = getEditingPrompt($("mode").value, $("length").value);
-    const response = await engine.chat.completions.create({
-      messages: [
-        { role: "system", content: "Jesteś starannym redaktorem języka polskiego. Wykonujesz wyłącznie rzetelną redakcję językową. Priorytetem jest zachowanie znaczenia i faktów. Zwracasz wyłącznie poprawiony tekst." },
-        { role: "user", content: prompt }
-      ],
-      temperature: 0.25,
-      top_p: 0.9,
-      max_tokens: 2200
-    });
-    const result = response?.choices?.[0]?.message?.content?.trim();
-    if (!result) throw new Error("Model nie zwrócił tekstu.");
-    $("output").value = result;
-    originalText = text;
-    updateCounts();
-    $("copy").disabled = false;
-    $("download").disabled = false;
-    $("showCompare").disabled = false;
-    setFeedback(result === text ? "Model nie znalazł zmian, które uznał za potrzebne." : "Redakcja zakończona. Porównaj obie wersje i sprawdź, czy sens został zachowany.");
-  } catch (error) {
-    setFeedback(`Nie udało się zredagować tekstu: ${error?.message || error}`, true);
-  } finally {
-    button.disabled = false;
-  }
+  originalText = text;
+  currentJob = { id: nextId++ };
+  setStatus("Redagowanie na CPU…");
+  setFeedback("Model pracuje na procesorze. To może potrwać dłużej niż na GPU.");
+  worker.postMessage({ type: "rewrite", id: currentJob.id, prompt: createPrompt(text) });
 }
-
 $("loadModel").addEventListener("click", loadModel);
-$("rewrite").addEventListener("click", rewriteText);
-$("source").addEventListener("input", updateCounts);
+$("rewrite").addEventListener("click", rewrite);
+$("source").addEventListener("input", () => $("sourceCount").textContent = `${$("source").value.length} znaków`);
 $("clear").addEventListener("click", () => {
-  $("source").value = "";
-  $("output").value = "";
-  originalText = "";
-  updateCounts();
+  $("source").value = $("output").value = "";
+  $("sourceCount").textContent = $("outputCount").textContent = "0 znaków";
   $("copy").disabled = $("download").disabled = $("showCompare").disabled = true;
   $("compare").hidden = true;
   setFeedback("Pola zostały wyczyszczone.");
@@ -254,10 +264,10 @@ $("clear").addEventListener("click", () => {
 $("paste").addEventListener("click", async () => {
   try {
     $("source").value = await navigator.clipboard.readText();
-    updateCounts();
+    $("source").dispatchEvent(new Event("input"));
     setFeedback("Tekst wklejony ze schowka.");
   } catch {
-    setFeedback("Przeglądarka nie udostępniła schowka. Użyj Ctrl+V w polu tekstowym.", true);
+    setFeedback("Schowek jest niedostępny. Użyj Ctrl+V w polu tekstowym.", true);
   }
 });
 $("copy").addEventListener("click", async () => {
@@ -271,8 +281,7 @@ $("copy").addEventListener("click", async () => {
   }
 });
 $("download").addEventListener("click", () => {
-  const blob = new Blob([$("output").value], {type:"text/plain;charset=utf-8"});
-  const url = URL.createObjectURL(blob);
+  const url = URL.createObjectURL(new Blob([$("output").value], { type: "text/plain;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url; a.download = "humantext-po-redakcji.txt"; a.click();
   URL.revokeObjectURL(url);
@@ -282,7 +291,6 @@ $("showCompare").addEventListener("click", () => {
   $("afterText").textContent = $("output").value;
   $("compare").hidden = !$("compare").hidden;
 });
-updateCounts();
 </script>
 </body>
 </html>

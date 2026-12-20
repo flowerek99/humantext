@@ -1,54 +1,40 @@
-# HumanText v6 — lokalny redaktor AI
+# HumanText v7 — WebAssembly CPU
 
-## Co to jest?
-HumanText v6 to redaktor językowy oparty na WebLLM i modelu Qwen2.5 3B. Model działa w przeglądarce użytkownika przez WebGPU. Nie wymaga konta OpenAI ani klucza API.
+## Co zmieniono
+Wersja 7 rezygnuje z WebLLM i WebGPU. Model uruchamia się przez Transformers.js + ONNX Runtime WebAssembly na CPU. Powinno to ominąć błędy kompilacji shaderów GPU.
 
-Funkcje:
-- korekta gramatyki i interpunkcji,
-- poprawa klarowności i płynności,
-- skracanie tekstu bez celowego usuwania ważnych treści,
-- zmiana tonu na bardziej formalny,
-- porównanie oryginału i wyniku,
-- kopiowanie i pobieranie TXT.
+## Silnik
+- Model: `onnx-community/Qwen2.5-0.5B-Instruct`
+- Backend: `device: "wasm"` (CPU)
+- Kwantyzacja: `int8`
+- Biblioteka: `@huggingface/transformers` 3.8.1
+- Brak klucza API i brak płatnego endpointu.
 
-To nie jest detektor autorstwa i nie próbuje wpływać na wyniki ZeroGPT ani innych detektorów.
+Modelowy plik INT8 ma około 512 MB; pierwsze uruchomienie wymaga pobrania plików modelu. Przeglądarka może przechować je w cache. CPU będzie wolniejsze od GPU, a model 0.5B ma mniejsze możliwości redakcyjne niż 3B.
 
-## Wymagania
-- aktualny Chrome lub Edge na komputerze,
-- działające WebGPU i odpowiednia pamięć GPU,
-- dostęp do internetu przy pierwszym uruchomieniu, aby pobrać bibliotekę i model.
-- model Qwen2.5-3B-Instruct q4f16_1: szacunkowo około 2,4 GB pamięci GPU według listy modeli WebLLM. Rzeczywiste wymagania zależą od sprzętu i przeglądarki.
-
-Pierwsze uruchomienie pobiera pliki modelu i może potrwać. Przeglądarka może zachować model w cache na kolejne wizyty. Tekst użytkownika jest przetwarzany lokalnie przez model.
-
-## Publikacja na Netlify
-1. Rozpakuj ZIP.
-2. Prześlij zawartość folderu `HumanText-v6` do głównego katalogu repozytorium GitHub.
-3. W Netlify połącz repozytorium.
-4. Ustaw Publish directory: `public`.
-5. Build command pozostaw puste.
-6. Wdróż projekt.
-
-Układ repozytorium:
+## Wdrożenie Netlify
+Zastąp poprzednie pliki zawartością tego ZIP-a. Repozytorium powinno mieć:
 ```
 humantext/
 ├── netlify.toml
 └── public/
     ├── index.html
+    ├── model-worker.js
     ├── favicon.svg
     └── robots.txt
 ```
+W Netlify ustaw Publish directory `public`, Build command pozostaw pusty, a Base directory puste.
 
-## Koszty
-- Brak płatnego API i brak klucza API.
-- Hosting strony może działać w darmowym planie Netlify w granicach limitów planu.
-- Model jest pobierany przez przeglądarkę z serwerów dostawcy. Użytkownik zużywa transfer i zasoby swojego komputera.
-- To nie jest gwarancja bezkosztowej obsługi nieograniczonego ruchu — limity hostingu nadal obowiązują.
+`model-worker.js` musi pozostać w tym samym folderze `public` co `index.html`, ponieważ strona ładuje go pod adresem `/model-worker.js`.
 
-## Ograniczenia
-Model może popełnić błędy lub zmienić niuans wypowiedzi. Użytkownik powinien sprawdzić rezultat. Jeśli urządzenie nie obsługuje WebGPU lub ma za mało pamięci, lokalny model może się nie uruchomić.
+## Przeglądarki i ograniczenia
+WebAssembly jest szeroko obsługiwane w nowoczesnych przeglądarkach i nie wymaga WebGPU. Nie można zagwarantować działania na każdej starej przeglądarce ani każdym telefonie. Wymagane są JavaScript modules, Web Workers, WebAssembly, HTTPS i odpowiednia ilość RAM. Urządzenie ze zbyt małą pamięcią może nie uruchomić modelu.
 
-## Źródła techniczne
-- WebLLM: https://github.com/mlc-ai/web-llm
-- Lista modeli i szacunkowe wymagania: https://webllm.mlc.ai/models/
-- WebGPU w przeglądarce: https://huggingface.co/docs/transformers.js/en/guides/webgpu
+## Prywatność
+Tekst jest przetwarzany przez model w przeglądarce na urządzeniu użytkownika. Biblioteka i model są pobierane z CDN / Hugging Face. Treść tekstu nie jest wysyłana do płatnego API.
+
+## Dokumentacja
+- Transformers.js pipeline API: https://huggingface.co/docs/transformers.js/en/pipelines
+- Qwen2.5-0.5B-Instruct ONNX: https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct
+- Quantization dtypes: https://huggingface.co/docs/transformers.js/en/guides/dtypes
+- WebAssembly in browser AI: https://web.dev/learn/ai/client-side
