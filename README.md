@@ -1,41 +1,54 @@
-# HumanText — wersja z opcjonalną redakcją AI
+# HumanText v6 — lokalny redaktor AI
 
-## Co znajduje się w projekcie
-- `public/` — strona statyczna (HTML, CSS, JS i pliki SEO).
-- `netlify/functions/revise.mjs` — bezpieczny pośrednik serwerowy do OpenAI Responses API.
-- `netlify.toml` — konfiguracja publikacji strony i funkcji.
+## Co to jest?
+HumanText v6 to redaktor językowy oparty na WebLLM i modelu Qwen2.5 3B. Model działa w przeglądarce użytkownika przez WebGPU. Nie wymaga konta OpenAI ani klucza API.
 
-## Ważne ograniczenie
-HumanText jest narzędziem redakcyjnym. AI poprawia gramatykę, przejrzystość lub zwięzłość, zachowując sens i informacje. Nie jest detektorem autorstwa i nie próbuje obchodzić detektorów AI. Wskaźnik Pattern Recognition w aplikacji oznacza udział zdań z dopasowanymi wzorcami, a nie „procent AI”.
+Funkcje:
+- korekta gramatyki i interpunkcji,
+- poprawa klarowności i płynności,
+- skracanie tekstu bez celowego usuwania ważnych treści,
+- zmiana tonu na bardziej formalny,
+- porównanie oryginału i wyniku,
+- kopiowanie i pobieranie TXT.
 
-## Jak uruchomić lokalne czyszczenie
-Możesz otworzyć `public/index.html` w przeglądarce. Podstawowe czyszczenie i analiza wzorców działają bez API. Przycisk „Redaguj z AI” zadziała dopiero po wdrożeniu funkcji na Netlify i skonfigurowaniu klucza.
+To nie jest detektor autorstwa i nie próbuje wpływać na wyniki ZeroGPT ani innych detektorów.
 
-## Wdrożenie na Netlify z funkcją AI
-Funkcje Netlify wymagają wdrożenia projektu z katalogiem `netlify/functions`. Najprościej połączyć repozytorium GitHub z Netlify:
+## Wymagania
+- aktualny Chrome lub Edge na komputerze,
+- działające WebGPU i odpowiednia pamięć GPU,
+- dostęp do internetu przy pierwszym uruchomieniu, aby pobrać bibliotekę i model.
+- model Qwen2.5-3B-Instruct q4f16_1: szacunkowo około 2,4 GB pamięci GPU według listy modeli WebLLM. Rzeczywiste wymagania zależą od sprzętu i przeglądarki.
 
-1. Rozpakuj ZIP na komputerze.
-2. Utwórz nowe repozytorium GitHub, np. `humantext`.
-3. Prześlij do repozytorium zawartość folderu projektu: `public`, `netlify` i `netlify.toml` (nie sam ZIP).
-4. W Netlify wybierz dodanie nowej aplikacji/projektu przez import z Git, połącz GitHub i wskaż repozytorium `humantext`.
-5. Ustaw publikowany katalog `public`. Plik `netlify.toml` zawiera już tę konfigurację; polecenie build może pozostać puste.
-6. Po wdrożeniu otwórz ustawienia projektu Netlify → Environment variables.
-7. Dodaj zmienną `OPENAI_API_KEY` z kluczem API. Zapisz ją jako sekret, jeśli interfejs pokazuje taką opcję. Nie wpisuj klucza w `index.html`, GitHub ani w wiadomościach.
-8. Opcjonalnie dodaj `OPENAI_MODEL`, jeśli chcesz wskazać inny model dostępny w Twoim projekcie API. Domyślna wartość w funkcji to `gpt-6.3-astra`; dostępność modeli zależy od konta i ustawień API.
-9. Uruchom ponowne wdrożenie (redeploy), aby funkcja otrzymała aktualne zmienne środowiskowe.
-10. Otwórz adres Netlify, wklej krótki tekst testowy i kliknij „Redaguj z AI”.
+Pierwsze uruchomienie pobiera pliki modelu i może potrwać. Przeglądarka może zachować model w cache na kolejne wizyty. Tekst użytkownika jest przetwarzany lokalnie przez model.
 
-## Klucz API i koszty
-Korzystanie z API jest rozliczane oddzielnie od subskrypcji ChatGPT. Użycie może generować opłaty. Konfigurację konta API, metody płatności i limity wydatków powinien nadzorować rodzic/opiekun. Nie udostępniaj nikomu klucza API. Jeśli klucz wycieknie, unieważnij go i utwórz nowy.
+## Publikacja na Netlify
+1. Rozpakuj ZIP.
+2. Prześlij zawartość folderu `HumanText-v6` do głównego katalogu repozytorium GitHub.
+3. W Netlify połącz repozytorium.
+4. Ustaw Publish directory: `public`.
+5. Build command pozostaw puste.
+6. Wdróż projekt.
 
-## Zabezpieczenia przed publikacją publiczną
-Funkcja ma limit 12 000 znaków na pojedyncze żądanie i ogranicza dostępne tryby. To nie jest pełna ochrona przed nadużyciami. Zanim udostępnisz publicznie przycisk AI, dodaj ochronę przed automatycznymi żądaniami (np. CAPTCHA i limit żądań), ustaw limit wydatków/alerty w panelu API oraz sprawdź logi użycia. Nie uruchamiaj automatycznego doładowania bez kontroli.
+Układ repozytorium:
+```
+humantext/
+├── netlify.toml
+└── public/
+    ├── index.html
+    ├── favicon.svg
+    └── robots.txt
+```
 
-## Prywatność
-Zwykłe czyszczenie i analiza wzorców odbywają się w przeglądarce. Po kliknięciu „Redaguj z AI” tekst jest przesyłany do dostawcy modelu przez Netlify Function. Nie wklejaj danych poufnych. Przed publicznym uruchomieniem uzupełnij dane administratora i przejrzyj politykę prywatności oraz warunki dostawców.
+## Koszty
+- Brak płatnego API i brak klucza API.
+- Hosting strony może działać w darmowym planie Netlify w granicach limitów planu.
+- Model jest pobierany przez przeglądarkę z serwerów dostawcy. Użytkownik zużywa transfer i zasoby swojego komputera.
+- To nie jest gwarancja bezkosztowej obsługi nieograniczonego ruchu — limity hostingu nadal obowiązują.
 
-## Dokumentacja
-- Netlify Functions: https://docs.netlify.com/build/functions/overview/
-- Netlify environment variables: https://docs.netlify.com/build/functions/environment-variables/
-- OpenAI Responses API: https://developers.openai.com/api/reference/resources/responses/methods/create
-- OpenAI API key safety: https://help.openai.com/articles/5112595-best-practices-for-api-key-safety
+## Ograniczenia
+Model może popełnić błędy lub zmienić niuans wypowiedzi. Użytkownik powinien sprawdzić rezultat. Jeśli urządzenie nie obsługuje WebGPU lub ma za mało pamięci, lokalny model może się nie uruchomić.
+
+## Źródła techniczne
+- WebLLM: https://github.com/mlc-ai/web-llm
+- Lista modeli i szacunkowe wymagania: https://webllm.mlc.ai/models/
+- WebGPU w przeglądarce: https://huggingface.co/docs/transformers.js/en/guides/webgpu

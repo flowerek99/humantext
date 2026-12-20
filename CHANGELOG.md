@@ -1,7 +1,8 @@
-# HumanText AI editor
+# Changelog
 
-- Dodano opcjonalną redakcję AI w trzech trybach: korekta, jasność i płynność, skracanie powtórzeń.
-- Dodano Netlify Function, która przechowuje klucz API po stronie serwera.
-- Dodano limit 12 000 znaków i walidację trybu.
-- Zaktualizowano komunikaty prywatności: użycie przycisku AI wysyła tekst do dostawcy API.
-- Nie dodano oceny „procentu AI”; analiza pattern recognition pozostaje wskaźnikiem dopasowanych wzorców językowych.
+## v6.0
+- Dodano lokalny silnik WebLLM z modelem Qwen2.5 3B.
+- Dodano rzeczywistą redakcję językową: gramatyka, klarowność, skracanie i ton formalny.
+- Dodano porównanie wersji, kopiowanie i eksport TXT.
+- Usunięto zależność od płatnego API.
+- Dodano sprawdzanie WebGPU i obsługę błędów ładowania modelu.
