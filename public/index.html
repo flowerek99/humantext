@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Narzędzie do korekty tekstu: porządkuj formatowanie, analizuj powtórzenia i korzystaj z opcjonalnej redakcji AI.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="HumanText">
+<meta property="og:title" content="HumanText — oczyść i przeanalizuj tekst">
+<meta property="og:description" content="Uporządkuj formatowanie, znajdź powtórzenia i skorzystaj z opcjonalnej redakcji tekstu.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HumanText — narzędzie do redakcji tekstu">
+<meta name="twitter:description" content="Oczyść tekst i skorzystaj z opcjonalnej redakcji AI.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#101714">
+<title>HumanText — darmowe narzędzie do czyszczenia i analizy tekstu</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1512;--panel:#151f1a;--panel2:#1b2821;--line:#2b3a31;--text:#edf5ef;--muted:#9aaba0;--accent:#65d6a0;--accent2:#b4f0cf;--warn:#f2c879;--bad:#ed9d91;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d3528 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1450px;margin:auto;padding:0 24px}.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;gap:11px;align-items:center;font-size:20px;font-weight:850;letter-spacing:-.6px}.logo{width:35px;height:35px;border-radius:11px;background:linear-gradient(145deg,#8af0b9,#38a979);display:grid;place-items:center;color:#0c1b13;font-weight:950}.brand span{color:var(--accent)}.nav{display:flex;gap:22px;color:var(--muted);font-size:13px}.nav a{color:inherit;text-decoration:none}.nav a:hover{color:var(--accent)}
+.hero{text-align:center;padding:53px 0 30px}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--accent2);background:#65d6a015;border:1px solid #65d6a033;padding:6px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.7px}.dot{width:7px;height:7px;background:var(--accent);border-radius:50%}h1{font-size:clamp(34px,5vw,53px);line-height:1.08;letter-spacing:-2px;margin:17px 0 12px}.hero p{max-width:680px;margin:auto;color:var(--muted);font-size:15px}
+.layout{display:grid;grid-template-columns:145px minmax(0,1fr) 145px;gap:20px;align-items:start;padding-bottom:38px}.ad{position:sticky;top:18px;min-height:250px;border:1px dashed #526258;border-radius:14px;background:#ffffff05;color:#829489;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:12px}.ad strong{font-size:10px;letter-spacing:1.5px;color:#718378;margin-bottom:9px}.ad small{line-height:1.5}.workspace{min-width:0;background:linear-gradient(180deg,#17221c,#131c17);border:1px solid var(--line);border-radius:21px;box-shadow:0 22px 70px #0005;overflow:hidden}.tabs{display:flex;gap:6px;padding:12px 15px;border-bottom:1px solid var(--line);background:#ffffff03;flex-wrap:wrap}.tab{border:0;background:transparent;color:var(--muted);padding:9px 14px;border-radius:10px;font-weight:700;font-size:13px}.tab.active{background:#65d6a01b;color:var(--accent2)}.tab:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.panel{display:none}.panel.active{display:block}.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:17px}.pane{min-width:0}.pane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.pane-head label{font-size:13px;font-weight:800}.counter{font-size:11px;color:var(--muted);white-space:nowrap}textarea{width:100%;min-height:285px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:#0d1511;color:var(--text);padding:14px;line-height:1.65;font-size:14px}textarea::placeholder{color:#64756a}.output{background:#101a14}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 13px;font-size:12px;font-weight:750}.btn:hover{border-color:#5d8a70}.btn.primary{background:var(--accent);color:#092016;border-color:var(--accent)}.btn.primary:hover{background:#8ae8b6}.btn.ghost{background:transparent}.btn:disabled{opacity:.45;cursor:not-allowed}.ai-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.ai-row select{background:#0d1511;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:12px;min-width:220px}.ai-note{font-size:11px;color:var(--muted);margin:8px 0 0}.ai-badge{display:inline-block;color:var(--accent2);background:#65d6a015;border:1px solid #65d6a033;border-radius:20px;padding:3px 8px;font-size:10px;margin-left:6px;vertical-align:1px}.options{margin:0 17px 14px;padding:14px 15px;border:1px solid var(--line);border-radius:14px;background:#ffffff03}.options-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.options-title{font-size:12px;font-weight:850;letter-spacing:.4px}.checks{display:flex;flex-wrap:wrap;gap:10px 19px}.check{display:flex;align-items:center;gap:8px;color:#c5d2c9;font-size:12px}.check input{accent-color:var(--accent);width:15px;height:15px}.status{min-height:22px;padding:0 18px 10px;color:var(--accent2);font-size:12px}.change-log{margin:0 17px 17px;border-top:1px solid var(--line);padding-top:12px}.change-log h3{font-size:12px;margin:0 0 7px}.change-item{font-size:11px;color:var(--muted);padding:4px 0}.empty{color:var(--muted);font-size:12px}
+.content{padding:21px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{background:#0e1712;border:1px solid var(--line);border-radius:13px;padding:14px}.stat b{display:block;font-size:25px;letter-spacing:-1px}.stat span{color:var(--muted);font-size:10px;letter-spacing:.45px}.section-title{font-size:17px;margin:21px 0 9px}.hint{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:#ffffff03}.hint strong{display:block;font-size:13px;margin-bottom:3px}.hint p{margin:0;color:var(--muted);font-size:12px}.notice{border-left:3px solid var(--warn);padding:10px 13px;background:#f2c8790d;color:#d9c9a7;font-size:12px;border-radius:0 9px 9px 0;margin-top:16px}.suggestions{display:grid;gap:9px}.suggestion{padding:13px;border:1px solid var(--line);border-radius:12px;background:#0e1712}.suggestion .tag{font-size:10px;color:var(--accent);font-weight:850;text-transform:uppercase;letter-spacing:.8px}.suggestion p{margin:6px 0;color:#dce7df;font-size:13px;overflow-wrap:anywhere}.suggestion small{color:var(--muted);font-size:11px}.example{border:1px solid var(--line);background:#0e1712;border-radius:12px;padding:14px;margin-top:12px}.example h3{font-size:12px;margin:0 0 7px}.example p{font-size:12px;color:var(--muted);margin:0}.notice-inline{font-size:11px;color:var(--muted);margin-top:9px}
+.info{max-width:870px;margin:10px auto 38px}.info h2{font-size:21px;letter-spacing:-.5px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{border:1px solid var(--line);border-radius:13px;padding:14px;background:#ffffff03}.step b{font-size:13px}.step p{font-size:12px;color:var(--muted);margin:5px 0 0}.info-copy{color:var(--muted);font-size:12px}.footer{border-top:1px solid #ffffff12;padding:23px 0 32px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px}.footer a{color:var(--accent2);text-decoration:none}.mobile-ad{display:none}
+
+.diff-summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 13px}.diff-pill{border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:11px;color:var(--muted)}.diff-view{border:1px solid var(--line);border-radius:13px;background:#0d1511;padding:16px;min-height:180px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:13px}.diff-view ins{background:#1b593c;color:#d9ffe9;text-decoration:none;border-radius:3px;padding:1px 2px}.diff-view del{background:#6b302d;color:#ffe1dc;text-decoration:line-through;border-radius:3px;padding:1px 2px}.diff-legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:0 0 10px}.diff-legend span{display:inline-flex;gap:6px;align-items:center}.legend-box{width:10px;height:10px;border-radius:3px;background:#1b593c}.legend-box.removed{background:#6b302d}.suggestion-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.suggestion .proposed{padding:9px 10px;background:#14251b;border:1px solid #2e5740;border-radius:8px;color:#d7f4e1}.faq{max-width:870px;margin:0 auto 38px}.faq details{border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:8px 0;background:#ffffff03}.faq summary{font-weight:750;font-size:13px;cursor:pointer}.faq details p{font-size:12px;color:var(--muted);margin:8px 0 0}.ad-placeholder{font-size:10px;opacity:.8}
+
+@media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 120px}.layout>.ad:first-child{display:none}.ad{min-height:210px}}
+@media(max-width:740px){.shell{padding:0 13px}.topbar{height:62px}.nav{display:none}.hero{padding:37px 0 23px}.hero p{font-size:14px}.layout{display:block}.layout>.ad{display:none}.workspace{border-radius:16px}.editor-grid{grid-template-columns:1fr;padding:12px}.pane textarea{min-height:190px}.options{margin:0 12px 13px}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:14px}.mobile-ad{display:flex;position:static;min-height:85px;margin:14px 0}.steps{grid-template-columns:1fr}.footer{display:block}.footer div+div{margin-top:8px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "HumanText",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "pl-PL",
+  "description": "Bezpłatne narzędzie przeglądarkowe do porządkowania formatowania, analizy powtórzeń i otrzymywania sugestii redakcyjnych.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}
+}
+</script>
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><div class="brand"><div class="logo">H</div><div>HUMAN<span>TEXT</span></div></div><nav class="nav"><a href="#tool">Narzędzie</a><a href="#how">Jak działa?</a><a href="#about">Prywatność</a></nav></header>
+<section class="hero"><div class="eyebrow"><span class="dot"></span> NARZĘDZIE REDAKCYJNE</div><h1>Uporządkuj swój tekst.<br><span style="color:var(--accent)">Zachowaj własny styl.</span></h1><p>Popraw formatowanie, ogranicz zbędne wstępy i sprawdź powtarzalne konstrukcje. Każdą zmianę możesz przejrzeć przed wykorzystaniem tekstu.</p></section>
+<main class="layout" id="tool">
+<aside class="ad"><strong>REKLAMA</strong><small>Miejsce na reklamę<br>np. Google AdSense</small></aside>
+<section class="workspace" aria-label="Narzędzie HumanText">
+<div class="tabs" role="tablist"><button class="tab active" role="tab" aria-selected="true" data-tab="clean">✦ Oczyść tekst</button><button class="tab" role="tab" aria-selected="false" data-tab="analysis">▤ Analiza</button><button class="tab" role="tab" aria-selected="false" data-tab="suggestions">✎ Sugestie</button><button class="tab" role="tab" aria-selected="false" data-tab="compare">⇄ Porównanie</button></div>
+<section id="clean" class="panel active" role="tabpanel">
+<div class="editor-grid">
+<div class="pane"><div class="pane-head"><label for="source">Tekst wejściowy</label><span class="counter" id="sourceCount">0 znaków</span></div><textarea id="source" placeholder="Wklej lub wpisz tekst, który chcesz uporządkować..."></textarea><div class="actions"><button class="btn ghost" id="paste">Wklej</button><button class="btn ghost" id="sample">Wstaw przykład</button><button class="btn ghost" id="clear">Wyczyść</button></div></div>
+<div class="pane"><div class="pane-head"><label for="result">Oczyszczony tekst</label><span class="counter" id="resultCount">0 znaków</span></div><textarea id="result" class="output" placeholder="Wynik pojawi się tutaj..." readonly></textarea><div class="actions"><button class="btn primary" id="copy" disabled>Kopiuj wynik</button><button class="btn" id="download" disabled>Pobierz .txt</button></div></div>
+</div>
+<div class="options"><div class="options-top"><div class="options-title">USTAWIENIA CZYSZCZENIA</div><button class="btn primary" id="cleanNow">Oczyść tekst</button></div><div class="checks">
+<label class="check"><input type="checkbox" id="dash" checked> Zamień długie pauzy na przecinki</label><label class="check"><input type="checkbox" id="ellipsis" checked> Uporządkuj wielokropki</label><label class="check"><input type="checkbox" id="markdown" checked> Usuń znaczniki Markdown</label><label class="check"><input type="checkbox" id="spaces" checked> Usuń zbędne spacje</label><label class="check"><input type="checkbox" id="intro" checked> Popraw schematyczne wstępy i zwroty</label><label class="check"><input type="checkbox" id="invisible" checked> Usuń niewidoczne znaki</label>
+</div><div class="notice-inline">Zmiany pojawiają się w osobnym polu. Oryginalny tekst pozostaje bez zmian.</div></div>
+<div class="options" id="aiEditor"><div class="options-top"><div><div class="options-title">REDAKCJA AI <span class="ai-badge">BETA</span></div><div class="notice-inline">Opcjonalna korekta kontekstowa całego tekstu.</div></div></div><div class="ai-row"><select id="aiMode" aria-label="Rodzaj redakcji"><option value="proofread">Korekta gramatyki i interpunkcji</option><option value="clarity">Jasność i płynność wypowiedzi</option><option value="concise">Skrócenie i usunięcie powtórzeń</option></select><button class="btn primary" id="aiRewrite" type="button">✦ Redaguj z AI</button></div><p class="ai-note">Po kliknięciu tekst zostanie wysłany do modelu AI przez bezpieczną funkcję serwerową. Nie wklejaj danych poufnych. Oryginał pozostanie bez zmian.</p></div>
+<div class="status" id="status" aria-live="polite">Wklej tekst i wybierz opcje czyszczenia.</div>
+<div class="change-log"><h3>Historia zmian</h3><div id="changeLog" class="empty">Brak zmian do wyświetlenia.</div></div>
+</section>
+<section id="analysis" class="panel content" role="tabpanel"><div class="stats"><div class="stat"><b id="wordCount">0</b><span>SŁOWA</span></div><div class="stat"><b id="charCount">0</b><span>ZNAKI ZE SPACJAMI</span></div><div class="stat"><b id="sentenceCount">0</b><span>ZDANIA</span></div><div class="stat"><b id="patternCount">0</b><span>WZORCE DO SPRAWDZENIA</span></div><div class="stat"><b id="patternRate">0%</b><span>ZDAŃ Z WYKRYTYM WZORCEM</span></div></div><h2 class="section-title">Pattern recognition — analiza wzorców</h2><div id="signalList"><div class="hint"><strong>Brak danych</strong><p>Wklej tekst, aby zobaczyć analizę.</p></div></div><div class="notice">Procent oznacza wyłącznie udział zdań, w których znaleziono co najmniej jeden wzorzec z naszej listy (np. ogólny wstęp lub powtarzalny zwrot). To NIE jest procent prawdopodobieństwa AI. Żaden prosty algorytm nie potrafi wiarygodnie ustalić autorstwa tekstu.</div></section>
+<section id="suggestions" class="panel content" role="tabpanel"><h2 class="section-title" style="margin-top:0">Sugestie redakcyjne</h2><p class="info-copy" style="margin-top:-3px">HumanText proponuje konkretne uproszczenia zdań na podstawie wykrytych zwrotów. Możesz zastosować propozycję do wyniku, ale zawsze sprawdź kontekst.</p><div id="suggestionList" class="suggestions"><div class="hint"><strong>Brak sugestii</strong><p>Wklej tekst, aby przeanalizować jego styl.</p></div></div></section>
+<section id="compare" class="panel content" role="tabpanel"><h2 class="section-title" style="margin-top:0">Porównanie tekstów</h2><p class="info-copy" style="margin-top:-3px">Usunięte fragmenty są przekreślone, a dodane — podświetlone. Porównanie pojawi się po uruchomieniu czyszczenia.</p><div class="diff-legend"><span><i class="legend-box removed"></i> Usunięto</span><span><i class="legend-box"></i> Dodano</span></div><div id="diffSummary" class="diff-summary"><span class="diff-pill">Brak porównania</span></div><div id="diffView" class="diff-view empty">Wklej tekst i kliknij „Oczyść tekst”, aby zobaczyć różnice.</div></section>
+</section>
+<aside class="ad"><strong>REKLAMA</strong><small>Miejsce na reklamę<br>Nie zasłaniaj treści</small></aside>
+</main>
+<aside class="ad mobile-ad"><strong>REKLAMA</strong><small>Miejsce na reklamę</small></aside>
+<section id="how" class="info"><h2>Jak działa HumanText?</h2><div class="steps"><div class="step"><b>01. Wklej tekst</b><p>Dodaj tekst, który chcesz uporządkować.</p></div><div class="step"><b>02. Wybierz zmiany</b><p>Zaznacz, które elementy formatowania lub stylu chcesz poprawić.</p></div><div class="step"><b>03. Sprawdź rezultat</b><p>Porównaj wynik z oryginałem i zdecyduj, czy pasuje do Twojego tekstu.</p></div></div></section>
+<section id="about" class="info"><h2>Prywatność i ograniczenia</h2><p class="info-copy">Analiza wzorców i podstawowe czyszczenie odbywają się lokalnie w przeglądarce. Jeśli klikniesz „Redaguj z AI”, treść pola wejściowego zostanie wysłana do dostawcy modelu przez funkcję serwerową. Nie wklejaj danych poufnych. HumanText nie jest detektorem AI i nie ocenia autorstwa tekstu.</p></section>
+<section class="faq" id="faq"><h2 style="font-size:21px">Najczęstsze pytania</h2>
+<details><summary>Czy HumanText wykrywa tekst napisany przez AI?</summary><p>Nie. Narzędzie wskazuje wybrane cechy formatowania i stylu, takie jak długie pauzy, powtarzalne wstępy czy powtórzenia słów. Nie ustala autorstwa i nie powinno być używane jako test na tekst AI.</p></details>
+<details><summary>Czy tekst jest wysyłany na serwer?</summary><p>Podstawowe czyszczenie i analiza działają lokalnie. Treść jest wysyłana do dostawcy modelu AI wyłącznie po kliknięciu przycisku „Redaguj z AI”. Nie wklejaj danych poufnych.</p></details>
+<details><summary>Czy mogę cofnąć każdą zmianę?</summary><p>Oryginalny tekst pozostaje w polu wejściowym. Wynik jest tworzony osobno, a porównanie pokazuje różnice. Możesz zmienić ustawienia i ponownie uruchomić czyszczenie.</p></details>
+<details><summary>Czy narzędzie gwarantuje, że tekst będzie brzmiał naturalnie?</summary><p>Nie. Sugestie są podpowiedziami redakcyjnymi opartymi na prostych regułach. Każdą zmianę należy sprawdzić w kontekście całego tekstu.</p></details></section>
+<footer class="footer"><div>© 2026 HumanText. Narzędzie do redakcji tekstu.</div><div><a href="polityka-prywatnosci.html">Polityka prywatności</a> · Dane kontaktowe do uzupełnienia</div></footer>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const source = $('source'), result = $('result');
+const introRules = [
+  {label:'„Warto zauważyć, że”', re:/\bwarto\s+zauważyć,?\s+że\s+/giu},
+  {label:'„Należy podkreślić, że”', re:/\bnależy\s+podkreślić,?\s+że\s+/giu},
+  {label:'„Należy zaznaczyć, że”', re:/\bnależy\s+zaznaczyć,?\s+że\s+/giu},
+  {label:'„Co istotne,”', re:/\bco\s+istotne,\s*/giu},
+  {label:'„Warto również dodać, że”', re:/\bwarto\s+również\s+dodać,?\s+że\s+/giu},
+  {label:'„Warto dodać, że”', re:/\bwarto\s+dodać,?\s+że\s+/giu},
+  {label:'„Nie ulega wątpliwości, że”', re:/\bnie\s+ulega\s+wątpliwości,?\s+że\s+/giu},
+  {label:'„Można zauważyć, że”', re:/\bmożna\s+zauważyć,?\s+że\s+/giu},
+  {label:'„Można stwierdzić, że”', re:/\bmożna\s+stwierdzić,?\s+że\s+/giu},
+  {label:'„Co więcej,”', re:/\bco\s+więcej,\s*/giu},
+  {label:'„Podsumowując,”', re:/\bpodsumowując,?\s*/giu},
+  {label:'„Reasumując,”', re:/\breasumując,?\s*/giu},
+  {label:'„Z całą pewnością”', re:/\bz\s+całą\s+pewnością\s+/giu},
+  {label:'„Bez wątpienia”', re:/\bbez\s+wątpienia\s+/giu}
+];
+const styleRewriteRules = [
+  {label:'ogólne otwarcie „w dzisiejszym świecie”', re:/\bw\s+dzisiejszym\s+(?:(?:dynamicznie\s+)?zmieniającym\s+się\s+)?świecie,?\s*/giu, replacement:''},
+  {label:'ogólne otwarcie „w dzisiejszych czasach”', re:/\bw\s+dzisiejszych\s+czasach,?\s*/giu, replacement:'obecnie '},
+  {label:'ogólne otwarcie „w obecnych czasach”', re:/\bw\s+obecnych\s+czasach,?\s*/giu, replacement:'obecnie '},
+  {label:'zwrot „odgrywa kluczową rolę”', re:/\bodgrywa\s+kluczową\s+rolę(?![\p{L}\p{N}_])/giu, replacement:'ma duże znaczenie'},
+  {label:'zwrot „odgrywa istotną rolę”', re:/\bodgrywa\s+istotną\s+rolę(?![\p{L}\p{N}_])/giu, replacement:'ma istotne znaczenie'},
+  {label:'zwrot „w sposób znaczący”', re:/\bw\s+sposób\s+znaczący\b/giu, replacement:'znacząco'},
+  {label:'zwrot „na przestrzeni lat”', re:/\bna\s+przestrzeni\s+lat\b/giu, replacement:'przez lata'},
+  {label:'zwrot „w związku z powyższym”', re:/\bw\s+związku\s+z\s+powyższym\b/giu, replacement:'dlatego'},
+  {label:'zwrot „z tego względu”', re:/\bz\s+tego\s+względu\b/giu, replacement:'dlatego'}
+];
+const structureRules = [
+  {label:'Konstrukcja „nie tylko…, ale również…”', re:/\bnie\s+tylko\b[\s\S]{1,220}\bale\s+również(?![\p{L}\p{N}_])/giu, tip:'To poprawna konstrukcja. Sprawdź jedynie, czy nie powtarza się zbyt często.'},
+  {label:'Konstrukcja „z jednej strony…, z drugiej strony…”', re:/\bz\s+jednej\s+strony\b[\s\S]{1,260}\bz\s+drugiej\s+strony\b/giu, tip:'To poprawna rama argumentacyjna. Zadbaj, by obie strony porównania były konkretne.'},
+  {label:'Wyliczenie „po pierwsze / po drugie”', re:/\bpo\s+pierwsze\b[\s\S]{1,300}\bpo\s+drugie\b/giu, tip:'Sprawdź, czy podział na punkty rzeczywiście porządkuje argument.'}
+];
+let phraseSuggestions = [];
+function countWords(text){const t=text.trim();return t?t.split(/\s+/u).length:0;}
+function countPolishWords(text){return (text.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)||[]).length;}
+function polishCountLabel(count,one,few,many){const lastTwo=count%100,last=count%10;const form=last===1&&lastTwo!==11?one:last>=2&&last<=4&&!(lastTwo>=12&&lastTwo<=14)?few:many;return `${count} ${form}`;}
+function polishWordLabel(count){return polishCountLabel(count,'słowo','słowa','słów');}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function capitalizeFirst(text){return text.replace(/^([\s("'„“]*)([a-ząćęłńóśźż])/u,(m,prefix,letter)=>prefix+letter.toLocaleUpperCase('pl-PL'));}
+function capitalizeSentenceStarts(text){return text.replace(/(^|[.!?]\s+|\n\s*)(["'„“(]*)([a-ząćęłńóśźż])/gu,(m,prefix,quote,letter)=>prefix+quote+letter.toLocaleUpperCase('pl-PL'));}
+function rewriteStyle(text){
+ let out=text; const changes=[];
+ for(const rule of styleRewriteRules){
+  const re=new RegExp(rule.re.source,'giu'); const hits=out.match(re);
+  if(hits){out=out.replace(new RegExp(rule.re.source,'giu'),rule.replacement);changes.push(`${rule.label} (${hits.length})`);}
+ }
+ for(const rule of introRules){
+  const re=new RegExp(rule.re.source,'giu'); const hits=out.match(re);
+  if(hits){out=out.replace(new RegExp(rule.re.source,'giu'),'');changes.push(`${rule.label} (${hits.length})`);}
+ }
+ out=out.replace(/(^|[.!?]\s+|\n\s+),\s*/gu,'$1').replace(/,\s*,+/g,',').replace(/\s+([,.;!?])/g,'$1').replace(/,\s*([.!?])/g,'$1');
+ out=capitalizeSentenceStarts(out);
+ return {text:out,changes};
+}
+function sentenceList(text){return (text.match(/[^.!?]+[.!?]+|[^.!?]+$/gu)||[]).map(s=>s.trim()).filter(Boolean);}
+function cleanText(original){
+ let text=original;const changes=[];
+ if(!original.trim())return {text:'',changes};
+ if($('invisible').checked){const before=text;text=text.replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/\u00A0/g,' ');if(text!==before)changes.push('Usunięto niewidoczne znaki i zamieniono twarde spacje.');}
+ if($('dash').checked){const n=(text.match(/[—–]/g)||[]).length;if(n){text=text.replace(/\s*[—–]\s*/g,', ').replace(/,\s*,/g,',').replace(/\s+([,.;!?])/g,'$1').replace(/,\s*([.!?])/g,'$1');changes.push(`Zmieniono ${polishCountLabel(n,'długą pauzę','długie pauzy','długich pauz')} na przecinki. Sprawdź, czy takie rozwiązanie pasuje do kontekstu.`);}}
+ if($('ellipsis').checked){const n=(text.match(/…+/g)||[]).length;if(n){text=text.replace(/…+/g,'…');changes.push(`Ujednolicono ${polishCountLabel(n,'wielokropek','wielokropki','wielokropków')}.`);}}
+ if($('markdown').checked){const before=text;text=text.replace(/^\s{0,3}#{1,6}\s+/gm,'').replace(/\*\*(.+?)\*\*/gs,'$1').replace(/__(.+?)__/gs,'$1').replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g,'$1').replace(/`([^`\n]+)`/g,'$1').replace(/^\s*>\s?/gm,'');if(text!==before)changes.push('Usunięto wybrane znaczniki Markdown.');}
+ if($('intro').checked){const revised=rewriteStyle(text);text=revised.text;if(revised.changes.length)changes.push('Wprowadzono korektę stylu: '+revised.changes.join('; ')+'. Sprawdź, czy każda zmiana zachowuje dokładny sens.');}
+ if($('spaces').checked){const before=text;text=text.replace(/[ \t]{2,}/g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();if(text!==before)changes.push('Uporządkowano spacje i nadmiarowe puste wiersze.');}
+ return {text,changes};
+}
+function updateOutputState(){$('sourceCount').textContent=`${source.value.length.toLocaleString('pl-PL')} znaków`;$('resultCount').textContent=`${result.value.length.toLocaleString('pl-PL')} znaków`;$('copy').disabled=!result.value;$('download').disabled=!result.value;}
+function runCleaning(){
+ const original=source.value;if(!original.trim()){result.value='';updateOutputState();$('status').textContent='Najpierw wklej tekst.';$('changeLog').textContent='Brak zmian do wyświetlenia.';renderComparison();return;}
+ const cleaned=cleanText(original);result.value=cleaned.text;updateOutputState();
+ $('status').textContent=cleaned.changes.length?`Gotowe. Wprowadzono zmiany w ${cleaned.changes.length} ${cleaned.changes.length===1?'kategorii':'kategoriach'}.`:'Gotowe. Nie znaleziono elementów wymagających zmian według wybranych opcji.';
+ $('changeLog').innerHTML=cleaned.changes.length?cleaned.changes.map(item=>`<div class="change-item">• ${escapeHTML(item)}</div>`).join(''):'<span class="empty">Nie wprowadzono zmian.</span>';
+ analyze();renderComparison();
+}
+function detectRepeatedWords(text){const words=text.toLocaleLowerCase('pl-PL').match(/[a-ząćęłńóśźż]{5,}/gu)||[];const stop=new Set(['którego','której','które','ponieważ','jednak','również','można','zostało','została','zostały','przez','także','bardzo','ważne','wtedy','wiele','którym','którymi','takiego','takiej','takimi','dlatego']);const counts=new Map();for(const word of words){if(!stop.has(word))counts.set(word,(counts.get(word)||0)+1);}return [...counts.entries()].filter(([,n])=>n>=3).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([word,n])=>`${word} (${n}×)`);}
+function detectRepeatedOpeners(sentences){
+ const counts=new Map();
+ for(const sentence of sentences){const words=(sentence.toLocaleLowerCase('pl-PL').match(/[\p{L}]+/gu)||[]);if(words.length<3)continue;const opener=words.slice(0,2).join(' ');if(['w tym','na przykład','z tego','co więcej','po pierwsze'].includes(opener))continue;counts.set(opener,(counts.get(opener)||0)+1);}
+ return [...counts.entries()].filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([phrase,n])=>`${phrase} (${n}×)`);
+}
+function sentenceAt(text,index,matchLength){let start=index;while(start>0&&!/[.!?\n]/u.test(text[start-1]))start--;let end=index+matchLength;while(end<text.length&&!/[.!?\n]/u.test(text[end]))end++;if(end<text.length&&/[.!?]/u.test(text[end]))end++;return text.slice(start,end).trim();}
+function makePhraseSuggestions(text){
+ const suggestions=[]; const rules=[...introRules,...styleRewriteRules];
+ for(const rule of rules){const regex=new RegExp(rule.re.source,'giu');let match;
+  while((match=regex.exec(text))!==null){const original=sentenceAt(text,match.index,match[0].length);const proposal=rewriteStyle(original).text.trim();
+   if(proposal&&proposal!==original&&!suggestions.some(item=>item.original===original))suggestions.push({tag:rule.label,original,proposal,advice:'Propozycja upraszcza schematyczny zwrot. Przeczytaj całe zdanie i upewnij się, że jego sens pozostał taki sam.'});
+   if(suggestions.length>=16)break;
+  }
+  if(suggestions.length>=16)break;
+ }
+ return suggestions;
+}
+
+function analyze(){
+ const t=source.value, words=countWords(t), sentences=sentenceList(t);
+ $('wordCount').textContent=words.toLocaleString('pl-PL');$('charCount').textContent=t.length.toLocaleString('pl-PL');$('sentenceCount').textContent=sentences.length.toLocaleString('pl-PL');
+ const signals=[];const addCount=(label,regex,description)=>{const n=(t.match(regex)||[]).length;if(n)signals.push({label,description:`Znaleziono ${n} wystąpień. ${description}`});};
+ addCount('Długie pauzy',/[—–]/g,'Sprawdź, czy każda pauza jest potrzebna. Zamiana na przecinek nie zawsze zachowuje sens interpunkcyjny.');
+ addCount('Wielokropki',/…+/g,'W tekstach formalnych wielokropek zwykle warto stosować oszczędnie.');
+ addCount('Formatowanie Markdown',/(?:\*\*|^\s{0,3}#{1,6}\s|`)/gm,'Usuń znaczniki, jeśli tekst ma trafić do edytora bez obsługi Markdown.');
+ for(const rule of [...introRules,...styleRewriteRules,...structureRules]){const n=(t.match(new RegExp(rule.re.source,'giu'))||[]).length;if(n)signals.push({label:rule.label,description:`Znaleziono ${n} wystąpień. ${rule.tip||'To wzorzec redakcyjny, nie dowód użycia AI.'}`});}
+ const longSentences=sentences.filter(s=>s.trim().split(/\s+/u).length>32).length;if(longSentences)signals.push({label:'Długie zdania',description:`${longSentences} zdań ma więcej niż 32 słowa. Rozważ podział, jeśli zawierają kilka niezależnych myśli.`});
+ const repeated=detectRepeatedWords(t);if(repeated.length)signals.push({label:'Powtarzające się słowa',description:'Warto sprawdzić powtórzenia: '+repeated.join(', ')+'. Powtórzenie nie zawsze jest błędem.'});const repeatedOpenersFound=detectRepeatedOpeners(sentences);if(repeatedOpenersFound.length)signals.push({label:'Powtarzające się początki zdań',description:'Podobnie zaczynają się zdania: '+repeatedOpenersFound.join(', ')+'. Zmienny szyk może poprawić rytm tekstu, o ile nie jest sztuczny.'});
+ const markerRegexes=[...introRules,...styleRewriteRules,...structureRules].map(rule=>new RegExp(rule.re.source,'iu'));const repeatedOpeners=detectRepeatedOpeners(sentences);const repeatedStartSet=new Set(repeatedOpeners.map(item=>item.replace(/ \(\d+×\)$/u,'')));const flaggedSentences=sentences.filter(sentence=>{const words=(sentence.toLocaleLowerCase('pl-PL').match(/[\p{L}]+/gu)||[]);const opener=words.slice(0,2).join(' ');return markerRegexes.some(re=>re.test(sentence))||sentence.split(/\s+/u).length>32||repeatedStartSet.has(opener);});const patternRate=sentences.length?Math.round(flaggedSentences.length/sentences.length*100):0;$('patternRate').textContent=patternRate+'%';$('patternCount').textContent=signals.length.toLocaleString('pl-PL');$('signalList').innerHTML=signals.length?signals.map(s=>`<div class="hint"><strong>${escapeHTML(s.label)}</strong><p>${escapeHTML(s.description)}</p></div>`).join(''):'<div class="hint"><strong>Nie znaleziono sygnałów z listy kontrolnej</strong><p>To nie oznacza, że tekst jest „ludzki” lub „AI”. Analiza obejmuje tylko kilka konkretnych cech.</p></div>';
+ phraseSuggestions=makePhraseSuggestions(t);const suggestions=[...phraseSuggestions];
+ if(longSentences)suggestions.push({tag:'Długość zdań',original:`Wykryto ${longSentences} zdań przekraczających 32 słowa.`,proposal:'Rozważ podział zdań zawierających kilka różnych myśli.',advice:'To wskazówka, nie automatyczna korekta. Upewnij się, że podział nie zaburza toku argumentacji.',manual:true});
+ if(repeated.length)suggestions.push({tag:'Powtórzenia',original:repeated.join(', '),proposal:'Sprawdź sąsiadujące zdania; czasem wystarczy zmienić szyk albo usunąć jedno z powtórzeń.',advice:'Nie zastępuj słów na siłę synonimami — powtórzenie może być celowe.',manual:true});
+ const extraPhrases=[{re:/\bw dzisiejszym (?:dynamicznie )?zmieniającym się świecie\b/iu,label:'Ogólnikowe otwarcie',tip:'Zacznij od konkretnej sytuacji, zjawiska lub problemu, o którym piszesz.'},{re:/\bodgrywa kluczową rolę\b/iu,label:'Ogólne sformułowanie',tip:'Nazwij konkretny wpływ lub funkcję. Unikaj ogólnika, jeśli możesz wskazać, na czym polega znaczenie.'},{re:/\bwarto zwrócić uwagę\b/iu,label:'Zwrot wprowadzający',tip:'Sprawdź, czy możesz od razu podać informację, na którą chcesz zwrócić uwagę.'}];
+ for(const item of extraPhrases){const m=item.re.exec(t);if(m&&!suggestions.some(x=>x.original.includes(m[0])))suggestions.push({tag:item.label,original:m[0],proposal:'',advice:item.tip,manual:true});}
+ $('suggestionList').innerHTML=suggestions.length?suggestions.map((s,i)=>`<div class="suggestion"><div class="tag">${escapeHTML(s.tag)}</div><p>${escapeHTML(s.original)}</p>${s.proposal?`<div class="proposed"><small>Możliwa wersja</small><br>${escapeHTML(s.proposal)}</div>`:''}<small>${escapeHTML(s.advice)}</small>${s.proposal&&!s.manual?`<div class="suggestion-actions"><button class="btn" data-apply="${i}">Zastosuj w wyniku</button><button class="btn ghost" data-copy-suggestion="${i}">Kopiuj propozycję</button></div>`:''}</div>`).join(''):'<div class="hint"><strong>Brak automatycznych sugestii</strong><p>Nie znaleziono pozycji z listy kontrolnej. Nadal warto przeczytać tekst na głos i sprawdzić, czy brzmi naturalnie.</p></div>';
+}
+function diffTokens(before,after){const a=before.match(/\s+|[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*|[^\s]/gu)||[],b=after.match(/\s+|[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*|[^\s]/gu)||[];if(a.length>1400||b.length>1400)return null;const rows=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));for(let i=a.length-1;i>=0;i--){for(let j=b.length-1;j>=0;j--){rows[i][j]=a[i]===b[j]?rows[i+1][j+1]+1:Math.max(rows[i+1][j],rows[i][j+1]);}}
+ let i=0,j=0,parts=[],removed=0,added=0;function push(type,value){const last=parts[parts.length-1];if(last&&last.type===type)last.value+=value;else parts.push({type,value});}
+ while(i<a.length&&j<b.length){if(a[i]===b[j]){push('same',a[i]);i++;j++;}else if(rows[i+1][j]>=rows[i][j+1]){push('removed',a[i]);if(/[\p{L}\p{N}]/u.test(a[i]))removed++;i++;}else{push('added',b[j]);if(/[\p{L}\p{N}]/u.test(b[j]))added++;j++;}}
+ while(i<a.length){push('removed',a[i]);if(/[\p{L}\p{N}]/u.test(a[i]))removed++;i++;}while(j<b.length){push('added',b[j]);if(/[\p{L}\p{N}]/u.test(b[j]))added++;j++;}
+ const removedText=parts.filter(p=>p.type==='removed').map(p=>p.value).join('');const addedText=parts.filter(p=>p.type==='added').map(p=>p.value).join('');removed=countPolishWords(removedText);added=countPolishWords(addedText);return {html:parts.map(p=>p.type==='same'?escapeHTML(p.value):`<${p.type==='removed'?'del':'ins'}>${escapeHTML(p.value)}</${p.type==='removed'?'del':'ins'}>`).join(''),removed,added};
+}
+function renderComparison(){const before=source.value,after=result.value;if(!before.trim()||!after){$('diffSummary').innerHTML='<span class="diff-pill">Brak porównania</span>';$('diffView').textContent='Wklej tekst i kliknij „Oczyść tekst”, aby zobaczyć różnice.';return;}const diff=diffTokens(before,after);if(!diff){$('diffSummary').innerHTML='<span class="diff-pill">Duży tekst — tryb uproszczony</span>';$('diffView').textContent='Tekst jest zbyt długi do szczegółowego podświetlenia różnic w jednym widoku. Oryginał: '+before.slice(0,1800)+'\n\nWynik: '+after.slice(0,1800);return;}const delta=after.length-before.length;const deltaLabel=delta===0?'bez zmiany długości':`zmiana długości: ${delta>0?'+': '−'}${polishCountLabel(Math.abs(delta),'znak','znaki','znaków')}`;$('diffSummary').innerHTML=`<span class="diff-pill">Usunięto: ${polishWordLabel(diff.removed)}</span><span class="diff-pill">Dodano: ${polishWordLabel(diff.added)}</span><span class="diff-pill">${deltaLabel}</span>`;$('diffView').innerHTML=diff.html||'<span class="empty">Brak różnic.</span>';}
+function applySuggestion(index){const s=phraseSuggestions[index];if(!s)return;let base=result.value||source.value;let position=base.indexOf(s.original);if(position>=0){base=base.slice(0,position)+s.proposal+base.slice(position+s.original.length);}else{if(base.includes(s.proposal)){$('status').textContent='Ta propozycja jest już obecna w wyniku.';return;}const sourcePosition=source.value.indexOf(s.original);if(sourcePosition<0){$('status').textContent='Nie znaleziono fragmentu do zastąpienia. Wykonaj ponownie analizę tekstu.';return;}const revisedSource=source.value.slice(0,sourcePosition)+s.proposal+source.value.slice(sourcePosition+s.original.length);base=cleanText(revisedSource).text;}result.value=base;updateOutputState();renderComparison();$('status').textContent='Zastosowano propozycję w polu wyniku. Oryginalny tekst pozostał bez zmian.';}
+source.addEventListener('input',()=>{updateOutputState();analyze();if(result.value)$('status').textContent='Tekst źródłowy został zmieniony. Uruchom czyszczenie ponownie, aby odświeżyć wynik.';});
+document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(tab=>{const active=tab===button;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));});document.querySelectorAll('.panel').forEach(panel=>panel.classList.toggle('active',panel.id===button.dataset.tab));analyze();if(button.dataset.tab==='compare')renderComparison();}));
+$('suggestionList').addEventListener('click',async event=>{const apply=event.target.closest('[data-apply]');const copy=event.target.closest('[data-copy-suggestion]');if(apply)applySuggestion(Number(apply.dataset.apply));if(copy){const item=phraseSuggestions[Number(copy.dataset.copySuggestion)];if(item){try{await navigator.clipboard.writeText(item.proposal);$('status').textContent='Skopiowano propozycję.';}catch(error){$('status').textContent='Nie udało się skopiować automatycznie. Zaznacz propozycję i skopiuj ją ręcznie.';}}}});
+$('cleanNow').addEventListener('click',runCleaning);
+document.querySelectorAll('.options input').forEach(input=>input.addEventListener('change',()=>{if(result.value)runCleaning();}));
+$('clear').addEventListener('click',()=>{source.value='';result.value='';$('status').textContent='Pola zostały wyczyszczone.';$('changeLog').textContent='Brak zmian do wyświetlenia.';updateOutputState();analyze();renderComparison();});
+$('sample').addEventListener('click',()=>{source.value='W dzisiejszym świecie — technologia odgrywa kluczową rolę. Warto zauważyć, że ułatwia komunikację, a także wpływa na codzienne życie. Co istotne, jej zastosowanie stale się rozszerza. Należy podkreślić, że sposób korzystania z technologii zależy od potrzeb użytkownika.';updateOutputState();analyze();$('status').textContent='Wstawiono przykład. Kliknij „Oczyść tekst”, aby przetestować korektę stylu i porównać zmiany.';});
+$('paste').addEventListener('click',async()=>{try{source.value=await navigator.clipboard.readText();updateOutputState();analyze();$('status').textContent='Tekst wklejony ze schowka. Kliknij „Oczyść tekst”.';}catch(error){$('status').textContent='Brak dostępu do schowka. Użyj skrótu Ctrl+V lub Cmd+V w polu tekstowym.';}});
+$('copy').addEventListener('click',async()=>{if(!result.value)return;try{await navigator.clipboard.writeText(result.value);$('status').textContent='Wynik skopiowany do schowka.';}catch(error){result.focus();result.select();$('status').textContent='Zaznaczono wynik. Skopiuj go skrótem Ctrl+C lub Cmd+C.';}});
+$('download').addEventListener('click',()=>{if(!result.value)return;const blob=new Blob([result.value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='humantext-tekst.txt';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);});
+$('aiRewrite').addEventListener('click', async () => {
+  const text = source.value.trim();
+  if (!text) { $('status').textContent = 'Najpierw wklej tekst do pola wejściowego.'; return; }
+  if (text.length > 12000) { $('status').textContent = 'Tekst jest za długi. Limit redakcji AI wynosi 12 000 znaków.'; return; }
+  const button = $('aiRewrite');
+  button.disabled = true;
+  const oldLabel = button.textContent;
+  button.textContent = 'Redaguję…';
+  $('status').textContent = 'Wysyłanie tekstu do redakcji AI…';
+  try {
+    const response = await fetch('/.netlify/functions/revise', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, mode: $('aiMode').value })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || `Błąd serwera (${response.status}).`);
+    if (typeof data.text !== 'string' || !data.text.trim()) throw new Error('Model nie zwrócił tekstu. Spróbuj ponownie.');
+    result.value = data.text.trim();
+    updateOutputState();
+    renderComparison();
+    analyze();
+    $('status').textContent = 'Redakcja AI gotowa. Przejrzyj zmiany i sprawdź, czy zachowano sens oryginału.';
+  } catch (error) {
+    $('status').textContent = `Nie udało się wykonać redakcji AI: ${error.message}`;
+  } finally {
+    button.disabled = false;
+    button.textContent = oldLabel;
+  }
+});
+updateOutputState();analyze();
+</script>
+</body>
+</html>
